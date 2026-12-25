@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="cream-editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+  <title>动物系长相气质测试</title>
+  <style>:root {
+  color-scheme: dark;
+  --bg: #1e1916;
+  --surface: #2a221d;
+  --inset: #231c18;
+  --text: #fbecd7;
+  --muted: #ccb9a6;
+  --accent: #ecc69b;
+  --line: #574337;
+  --button: #ead0ae;
+  --button-text: #291c15;
+  --danger: #ffb1a2;
+  --focus: #ffd7a2;
+  --paper: #f0e3d0;
+  --paper-detail: #e7d6bd;
+  --paper-ink: #30231f;
+  --paper-accent: #884631;
+  --paper-line: #ba9b81;
+  --body: "PingFang SC", "Microsoft YaHei", sans-serif;
+  --display: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+}
+:root[data-theme="cream-editorial"] {
+  color-scheme: light;
+  --bg: #f2ede4;
+  --surface: #fbf6ec;
+  --inset: #f1e8dc;
+  --text: #372a24;
+  --muted: #65574d;
+  --accent: #814c42;
+  --line: #d3c2b2;
+  --button: #694036;
+  --button-text: #fff8ec;
+  --danger: #a02320;
+  --focus: #814c42;
+  --paper: #f4ece0;
+  --paper-detail: #eadecf;
+  --paper-ink: #3c2b26;
+  --paper-accent: #82483d;
+  --paper-line: #b39b8b;
+}
+:root[data-theme="minimal-score"] {
+  color-scheme: light;
+  --bg: #e8eee9;
+  --surface: #f3f7f3;
+  --inset: #e8eeea;
+  --text: #172f27;
+  --muted: #485d52;
+  --accent: #2d6454;
+  --line: #b5c7bb;
+  --button: #245344;
+  --button-text: #f7fff5;
+  --danger: #96201b;
+  --focus: #225f50;
+  --paper: #e7efe9;
+  --paper-detail: #dce8e0;
+  --paper-ink: #193228;
+  --paper-accent: #2d6755;
+  --paper-line: #8fa79b;
+  --display: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  background: radial-gradient(ellipse at 94% -18%, var(--line), transparent 46%), var(--bg);
+  font: 16px/1.65 var(--body);
+}
+button, input { font: inherit; }
+button, a, input { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, p, button, label { overflow-wrap: anywhere; }
+img { display: block; max-width: 100%; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
+
+.site-header, .site-footer, .shell {
+  width: min(calc(100% - 38px), 536px);
+  margin-inline: auto;
+}
+.site-header {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: .09em;
+  font-weight: 550;
+  border-bottom: 1px solid var(--line);
+}
+.edition-mark {
+  width: 11px; height: 13px; flex: none; border: 1px solid var(--accent);
+  background: linear-gradient(145deg, transparent 54%, var(--accent) 55% 59%, transparent 60%);
+}
+#brand { overflow-wrap: anywhere; }
+.shell { flex: 1; padding: 29px 0 39px; }
+.shell[data-view="locked"] { display: grid; align-items: center; padding-block: clamp(24px, 5vh, 58px); }
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  padding: 15px 0 max(19px, env(safe-area-inset-bottom));
+}
+.screen { display: grid; gap: 18px; animation: arrive .27s ease-out both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.hero {
+  position: relative; min-width: 0; isolation: isolate; display: grid; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 3px;
+  box-shadow: 0 14px 48px #1c0b0825;
+}
+.hero-art { height: clamp(126px, 38vw, 199px); position: relative; overflow: hidden; background: var(--inset); }
+.hero-art:has(.palette) { display: grid; align-items: end; padding: 23px 24px 13px; }
+.hero-art > img { width: 100%; height: 100%; object-fit: cover; object-position: center 65%; }
+.hero-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 71%, var(--surface) 100%);
+}
+.hero-heading { display: grid; gap: 14px; padding: 24px clamp(19px, 6vw, 36px) 21px; }
+.hero-art + .hero-heading { padding-top: 14px; }
+.hero-title, .report-title {
+  font: 700 clamp(35px, 9.3vw, 64px)/1.11 var(--display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.hero-heading > .lead { max-width: 32em; }
+.lead { color: var(--muted); font-size: 14px; }
+.meta, .kicker { color: var(--accent); font-size: 12px; letter-spacing: .07em; }
+.meta { font-variant-numeric: tabular-nums; }
+.access {
+  display: grid; gap: 9px; margin: 0 clamp(19px, 6vw, 36px) clamp(24px, 6vw, 36px);
+  padding-top: 17px; border-top: 1px solid var(--line);
+}
+:root[data-theme="cream-editorial"] .hero { border-radius: 21px 21px 8px 8px; }
+:root[data-theme="cream-editorial"] .hero-heading { text-align: center; justify-items: center; }
+:root[data-theme="minimal-score"] .hero { border-radius: 0; border-top: 4px solid var(--accent); box-shadow: none; }
+:root[data-theme="minimal-score"] .hero-title { font-size: clamp(32px, 8.9vw, 58px); }
+
+.card { min-width: 0; display: grid; gap: 13px; padding: 18px; background: var(--surface); border: 1px solid var(--line); }
+.field { display: grid; gap: 7px; }
+.field label { font-size: 13px; font-weight: 630; }
+input[type="text"] {
+  width: 100%; padding: 10px 12px; color: var(--text); background: var(--inset);
+  border: 1px solid var(--line); border-radius: 4px;
+}
+input[type="text"]::placeholder { color: var(--muted); font-size: 14px; }
+.error { color: var(--danger); font-size: 13px; }
+.error:empty { display: none; }
+.primary, .secondary, .choice {
+  min-height: 46px; border: 1px solid var(--line); border-radius: 4px;
+  color: var(--text); background: var(--surface); cursor: pointer; text-align: center;
+  padding: 10px 13px; text-decoration: none;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+}
+.primary { background: var(--button); color: var(--button-text); font-weight: 680; border-color: transparent; }
+.primary:disabled { opacity: .55; cursor: wait; }
+.secondary { color: var(--accent); }
+.choice:hover, .secondary:hover { border-color: var(--accent); }
+.primary:active, .choice:active { transform: translateY(1px); }
+.secondary:disabled { opacity: .58; cursor: default; }
+.progress-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.progress-row .secondary { min-height: 40px; border: 0; background: transparent; padding: 7px 0; font-size: 13px; }
+.counter { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+progress { width: 100%; height: 2px; border: 0; background: var(--line); accent-color: var(--accent); color: var(--accent); }
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--accent); }
+progress::-moz-progress-bar { background: var(--accent); }
+.question-heading { margin: clamp(22px, 8svh, 76px) 0 9px; }
+.question {
+  font: 700 clamp(24px, 6vw, 37px)/1.42 var(--display);
+  letter-spacing: -.022em; text-wrap: balance;
+}
+:root[data-theme="cream-editorial"] .question-heading { text-align: center; }
+.choices { display: grid; gap: 9px; }
+.choice { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; line-height: 1.55; }
+.choice[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
+:root[data-theme="cream-editorial"] .choice { border-radius: 11px; }
+:root[data-theme="minimal-score"] .choice { border-radius: 0; border-inline: 0; border-top: 0; }
+.option-index { color: var(--accent); font: 650 12px/1 ui-monospace, monospace; flex: none; }
+.demo-action { justify-self: start; min-height: 40px; padding-inline: 0; border-color: transparent; background: transparent; font-size: 13px; }
+.photo-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photo-choice { display: grid; justify-items: stretch; padding: 7px; gap: 7px; text-align: center; }
+.photo-choice span { font-size: 13px; padding-bottom: 4px; }
+.drape {
+  display: grid; align-items: start; justify-items: center; aspect-ratio: 1 / 1.17;
+  padding: 8px 9px 17%; background: var(--swatch); border-radius: 3px; overflow: hidden;
+}
+.drape img {
+  width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 40%;
+  border-radius: 45% 45% 7% 7% / 28% 28% 6% 6%;
+}
+.photo-input { max-width: 100%; width: 100%; color: var(--muted); padding: 5px 0; font-size: 14px; }
+.photo-input::file-selector-button {
+  padding: 8px 10px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 4px; margin-right: 7px;
+}
+.portrait-preview { max-height: 230px; max-width: 100%; border-radius: 5px; object-fit: contain; }
+
+.report-intro {
+  position: relative; display: grid; gap: 12px; padding: clamp(22px, 7vw, 37px);
+  color: var(--paper-ink); background: radial-gradient(ellipse at 95% 0%, var(--paper-detail), transparent 70%), var(--paper);
+  border: 1px solid var(--paper-line); border-radius: 0 13px 0 0;
+}
+.report-intro::before { content: ""; display: block; height: 1px; width: 38px; margin-bottom: 5px; background: var(--paper-accent); }
+.report-intro .lead { color: var(--paper-ink); }
+.report-intro .kicker, .report-intro .quote { color: var(--paper-accent); }
+.report-title { font-size: clamp(35px, 9vw, 60px); }
+.report-chart { gap: 15px; }
+.report-chart h2, .section-title { font-size: 16px; font-weight: 680; }
+.radar { width: 100%; height: auto; color: var(--accent); display: block; }
+.axis-list { display: grid; gap: 13px; }
+.axis { display: grid; gap: 4px; }
+.axis-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.axis-row strong { color: var(--text); font-size: 13px; }
+.axis-track { height: 3px; background: var(--line); position: relative; margin: 4px 6px 0; }
+.axis-track::after {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+  position: absolute; left: var(--score); top: 50%; transform: translate(-50%, -50%);
+}
+.quote { border-left: 2px solid var(--paper-line); padding: 2px 10px; font: 700 18px/1.55 var(--display); }
+.palette { display: flex; gap: 5px; min-width: 0; width: 100%; }
+.palette > span { flex: 1; min-height: 34px; background: var(--swatch); border: 1px solid #716a62; border-radius: 2px; }
+.hero-art .palette { gap: 6px; }
+.hero-art .palette > span { min-height: 80px; border-radius: 50% 50% 2px 2px / 42% 42% 2px 2px; }
+.tip { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--line); }
+.tip h3 { font-size: 14px; }
+.tip p { color: var(--muted); font-size: 14px; }
+.poster-img { width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+.controls { display: grid; gap: 9px; }
+@media (min-width: 530px) {
+  .shell { padding-top: 40px; }
+  .card { padding: 23px; }
+}
+</style>
+</head>
+<body>
+  <header class="site-header"><span class="edition-mark" aria-hidden="true"></span><span id="brand">动物系长相气质测试</span></header>
+  <main id="app" class="shell"></main>
+  <footer class="site-footer">仅供趣味娱乐与自我探索参考。</footer>
+  <noscript>请允许此网页运行 JavaScript 以完成测试。</noscript>
+  
+  <script type="application/json" id="studio-data">{"accessCode":"BENMING-9WQYPWCY","chart":"radar","coverHook":"你的本命脸，更像哪只动物？","dimensions":[{"high":"甜度满分","id":"tian","label":"甜度","low":"清冷挂"},{"high":"线条锐利","id":"rui","label":"锐度","low":"圆润钝感"},{"high":"幼态软萌","id":"you","label":"幼态感","low":"成熟大气"},{"high":"元气满满","id":"yuan","label":"元气值","low":"慵懒松弛"},{"high":"古灵精怪","id":"ling","label":"灵动感","low":"沉稳安静"},{"high":"温柔治愈","id":"yu","label":"治愈力","low":"酷感疏离"}],"exampleAnswers":"CCCCCCCCCCCCCCCCCCBCBCCCCC","id":"animal-vibe-test","mode":"quiz","preview":false,"questions":[{"choices":[{"label":"软软的，像小动物一样让人想照顾","scores":{"ling":1,"rui":0,"tian":5,"you":5,"yu":4,"yuan":2}},{"label":"元气满满，笑起来特别有感染力","scores":{"ling":3,"rui":1,"tian":3,"you":2,"yu":5,"yuan":5}},{"label":"有点高冷，五官线条很利落","scores":{"ling":4,"rui":5,"tian":1,"you":1,"yu":1,"yuan":3}},{"label":"安安静静的，待在一起很舒服","scores":{"ling":2,"rui":1,"tian":2,"you":3,"yu":5,"yuan":1}}],"prompt":"朋友初次见你，常用来形容你的词是？"},{"choices":[{"label":"眼睛圆圆的，像小动物一样无辜","scores":{"ling":3,"rui":0,"tian":4,"you":5,"yu":4,"yuan":3}},{"label":"笑起来眼睛弯弯，特别阳光","scores":{"ling":2,"rui":1,"tian":4,"you":3,"yu":5,"yuan":5}},{"label":"眼尾微挑，有点小狐狸的勾人","scores":{"ling":5,"rui":5,"tian":2,"you":1,"yu":1,"yuan":3}},{"label":"眼神淡淡的，很有故事感","scores":{"ling":3,"rui":3,"tian":1,"you":2,"yu":2,"yuan":1}}],"prompt":"对镜子自拍时，你常被夸的是？"},{"choices":[{"label":"脸颊有肉感，线条圆润","scores":{"ling":1,"rui":0,"tian":4,"you":5,"yu":4,"yuan":2}},{"label":"鹅蛋脸，笑起来苹果肌明显","scores":{"ling":3,"rui":1,"tian":4,"you":3,"yu":4,"yuan":4}},{"label":"下巴尖、线条清晰","scores":{"ling":4,"rui":5,"tian":1,"you":1,"yu":1,"yuan":3}},{"label":"轮廓柔和偏长，气质舒展","scores":{"ling":3,"rui":2,"tian":2,"you":2,"yu":5,"yuan":1}}],"prompt":"你的脸型轮廓更接近哪一种？"},{"choices":[{"label":"捂着嘴偷笑，脸颊鼓鼓的","scores":{"ling":2,"rui":0,"tian":5,"you":4,"yu":4,"yuan":3}},{"label":"露齿大笑，整张脸都亮起来","scores":{"ling":3,"rui":1,"tian":3,"you":2,"yu":5,"yuan":5}},{"label":"嘴角轻轻一勾，有点坏坏的笑","scores":{"ling":5,"rui":4,"tian":2,"you":1,"yu":1,"yuan":3}},{"label":"温柔地抿嘴笑，像春风","scores":{"ling":2,"rui":1,"tian":3,"you":3,"yu":5,"yuan":2}}],"prompt":"你笑起来的样子是？"},{"choices":[{"label":"软糯针织、背带裙，怎么可爱怎么来","scores":{"ling":2,"rui":0,"tian":4,"you":5,"yu":3,"yuan":3}},{"label":"卫衣球鞋，亮色系，舒服又活泼","scores":{"ling":3,"rui":1,"tian":3,"you":3,"yu":4,"yuan":5}},{"label":"利落剪裁、黑白色系，走路带风","scores":{"ling":3,"rui":4,"tian":1,"you":1,"yu":1,"yuan":3}},{"label":"宽松森系、大地色，松弛又温柔","scores":{"ling":2,"rui":1,"tian":2,"you":2,"yu":4,"yuan":1}}],"prompt":"你平时的穿搭风格更偏？"},{"choices":[{"label":"淡淡的、弯弯的，很柔和","scores":{"ling":2,"rui":0,"tian":4,"you":4,"yu":4,"yuan":2}},{"label":"自然茂密，很有朝气","scores":{"ling":3,"rui":1,"tian":3,"you":3,"yu":4,"yuan":5}},{"label":"眉峰清晰，有点英气","scores":{"ling":3,"rui":5,"tian":1,"you":1,"yu":1,"yuan":3}},{"label":"原生野生眉，随性自然","scores":{"ling":3,"rui":2,"tian":2,"you":2,"yu":4,"yuan":2}}],"prompt":"你的眉毛给人什么感觉？"},{"choices":[{"label":"从上往下拍，显得脸小小的","scores":{"ling":2,"rui":0,"tian":4,"you":5,"yu":3,"yuan":2}},{"label":"抓拍大笑的瞬间，越自然越好","scores":{"ling":4,"rui":1,"tian":3,"you":2,"yu":5,"yuan":5}},{"label":"侧脸 45 度，突出鼻梁和下颌线","scores":{"ling":4,"rui":5,"tian":1,"you":1,"yu":1,"yuan":3}},{"label":"逆光或者糊一点，氛围感拉满","scores":{"ling":3,"rui":2,"tian":1,"you":2,"yu":3,"yuan":2}}],"prompt":"拍照时你常用的角度是？"},{"choices":[{"label":"空气刘海、齐肩短发，软乎乎的","scores":{"ling":2,"rui":0,"tian":4,"you":5,"yu":3,"yuan":3}},{"label":"高马尾或丸子头，利落有活力","scores":{"ling":4,"rui":2,"tian":2,"you":3,"yu":3,"yuan":5}},{"label":"长卷发大波浪，气场全开","scores":{"ling":5,"rui":5,"tian":2,"you":1,"yu":1,"yuan":3}},{"label":"黑长直或者微卷，安静垂在肩头","scores":{"ling":2,"rui":2,"tian":2,"you":2,"yu":3,"yuan":1}}],"prompt":"你的发质和发型更接近？"},{"choices":[{"label":"像兔子或仓鼠，软萌得让人想捏脸","scores":{"ling":1,"rui":0,"tian":5,"you":5,"yu":4,"yuan":2}},{"label":"像小狗或松鼠，精力用不完","scores":{"ling":4,"rui":1,"tian":3,"you":3,"yu":4,"yuan":5}},{"label":"像狐狸或猫，聪明又有点小坏","scores":{"ling":5,"rui":5,"tian":2,"you":1,"yu":1,"yuan":3}},{"label":"像鹿或考拉，安静又让人安心","scores":{"ling":2,"rui":1,"tian":2,"you":3,"yu":5,"yuan":1}}],"prompt":"如果把你比作小动物，你更喜欢朋友怎么形容你？"},{"choices":[{"label":"容易害羞，说话轻声细语","scores":{"ling":2,"rui":0,"tian":4,"you":5,"yu":4,"yuan":1}},{"label":"自来熟，三句话就能聊起来","scores":{"ling":4,"rui":1,"tian":3,"you":2,"yu":5,"yuan":5}},{"label":"先观察，眼神有点距离感","scores":{"ling":4,"rui":4,"tian":1,"you":1,"yu":1,"yuan":2}},{"label":"慢热，但相处久了很舒服","scores":{"ling":2,"rui":1,"tian":2,"you":2,"yu":5,"yuan":1}}],"prompt":"在陌生人面前，你的状态更像？"},{"choices":[{"label":"湿漉漉、亮晶晶的无辜感","scores":{"ling":3,"rui":0,"tian":5,"you":5,"yu":4,"yuan":3}},{"label":"亮亮的、充满好奇，很鲜活","scores":{"ling":5,"rui":1,"tian":3,"you":2,"yu":4,"yuan":5}},{"label":"带点攻击性，像能看穿人","scores":{"ling":4,"rui":5,"tian":1,"you":1,"yu":0,"yuan":3}},{"label":"平静温和，像一潭清水","scores":{"ling":1,"rui":1,"tian":2,"you":2,"yu":5,"yuan":1}}],"prompt":"你的眼神给人什么感觉？"},{"choices":[{"label":"小巧圆润，鼻头肉肉的","scores":{"ling":1,"rui":0,"tian":4,"you":5,"yu":4,"yuan":2}},{"label":"鼻梁适中，鼻头圆圆的有亲和力","scores":{"ling":2,"rui":1,"tian":3,"you":3,"yu":4,"yuan":4}},{"label":"鼻梁高挺，线条偏尖","scores":{"ling":3,"rui":5,"tian":1,"you":1,"yu":1,"yuan":3}},{"label":"鼻型秀气，线条柔和","scores":{"ling":3,"rui":2,"tian":3,"you":3,"yu":4,"yuan":2}}],"prompt":"你的鼻型更接近？"},{"choices":[{"label":"嘴巴小小、嘴唇饱满，像果冻","scores":{"ling":1,"rui":0,"tian":5,"you":5,"yu":4,"yuan":2}},{"label":"嘴角上扬，天生微笑唇","scores":{"ling":3,"rui":1,"tian":4,"you":3,"yu":5,"yuan":5}},{"label":"唇峰清晰，略带冷艳感","scores":{"ling":4,"rui":5,"tian":1,"you":1,"yu":1,"yuan":3}},{"label":"唇色偏淡，气质温润","scores":{"ling":2,"rui":1,"tian":2,"you":3,"yu":4,"yuan":1}}],"prompt":"你的唇形和唇色更偏？"},{"choices":[{"label":"好可爱，让人好想捏捏脸","scores":{"ling":2,"rui":0,"tian":5,"you":5,"yu":3,"yuan":2}},{"label":"好有活力，看到你就开心","scores":{"ling":3,"rui":1,"tian":3,"you":2,"yu":5,"yuan":5}},{"label":"好美、好飒、好有气场","scores":{"ling":4,"rui":5,"tian":1,"you":1,"yu":1,"yuan":3}},{"label":"好温柔、好治愈","scores":{"ling":2,"rui":1,"tian":2,"you":3,"yu":5,"yuan":1}}],"prompt":"你更喜欢别人怎么夸你？"},{"choices":[{"label":"窝在家里追剧，抱着零食吃一天","scores":{"ling":1,"rui":0,"tian":4,"you":4,"yu":4,"yuan":1}},{"label":"约朋友出去玩，探店拍照","scores":{"ling":4,"rui":1,"tian":3,"you":2,"yu":4,"yuan":5}},{"label":"去健身房或者跳舞，把状态拉满","scores":{"ling":3,"rui":4,"tian":1,"you":1,"yu":2,"yuan":4}},{"label":"逛公园、晒太阳，安安静静待着","scores":{"ling":2,"rui":1,"tian":2,"you":2,"yu":5,"yuan":1}}],"prompt":"周末更想做的事是？"},{"choices":[{"label":"脸颊鼓鼓的小仓鼠，在放空","scores":{"ling":1,"rui":0,"tian":5,"you":5,"yu":3,"yuan":1}},{"label":"想凑过去问你在乐什么","scores":{"ling":4,"rui":1,"tian":3,"you":3,"yu":4,"yuan":4}},{"label":"在盘算什么的小狐狸","scores":{"ling":5,"rui":4,"tian":2,"you":1,"yu":0,"yuan":3}},{"label":"困困的考拉，随时能睡着","scores":{"ling":1,"rui":1,"tian":3,"you":3,"yu":4,"yuan":0}}],"prompt":"你发呆的时候，朋友说你看起来像？"},{"choices":[{"label":"嘟嘴、比耶，少女感十足","scores":{"ling":2,"rui":0,"tian":5,"you":5,"yu":3,"yuan":3}},{"label":"咧嘴大笑，表情包大户","scores":{"ling":4,"rui":1,"tian":2,"you":2,"yu":5,"yuan":5}},{"label":"微微抬下巴，冷眼看镜头","scores":{"ling":3,"rui":5,"tian":1,"you":1,"yu":0,"yuan":3}},{"label":"垂眼淡淡地笑","scores":{"ling":2,"rui":1,"tian":2,"you":2,"yu":4,"yuan":1}}],"prompt":"你拍照时露出的表情通常是？"},{"choices":[{"label":"白里透红，像水蜜桃","scores":{"ling":2,"rui":0,"tian":5,"you":5,"yu":4,"yuan":3}},{"label":"健康小麦色，阳光有元气","scores":{"ling":3,"rui":1,"tian":2,"you":2,"yu":4,"yuan":5}},{"label":"冷白皮，透着清冷感","scores":{"ling":3,"rui":3,"tian":1,"you":2,"yu":1,"yuan":2}},{"label":"自然肤色，温柔有亲和力","scores":{"ling":2,"rui":1,"tian":2,"you":3,"yu":4,"yuan":2}}],"prompt":"你的肤色和整体气质更接近？"},{"choices":[{"label":"总被说像高中生，脸太嫩了","scores":{"ling":2,"rui":0,"tian":4,"you":5,"yu":3,"yuan":3}},{"label":"看起来很有朝气，像刚入学的大学生","scores":{"ling":4,"rui":1,"tian":3,"you":3,"yu":4,"yuan":5}},{"label":"看起来比实际年龄成熟，有距离感","scores":{"ling":3,"rui":4,"tian":1,"you":0,"yu":1,"yuan":2}},{"label":"年龄感不明显，笑起来很减龄","scores":{"ling":2,"rui":1,"tian":2,"you":4,"yu":4,"yuan":2}}],"prompt":"别人初次见你，觉得你大概几岁？"},{"choices":[{"label":"软萌","scores":{"ling":1,"rui":0,"tian":5,"you":5,"yu":4,"yuan":2}},{"label":"元气","scores":{"ling":4,"rui":1,"tian":3,"you":2,"yu":4,"yuan":5}},{"label":"清冷","scores":{"ling":3,"rui":5,"tian":1,"you":1,"yu":1,"yuan":2}},{"label":"温柔","scores":{"ling":2,"rui":1,"tian":2,"you":3,"yu":5,"yuan":1}}],"prompt":"如果给自己的脸选一个关键词？"},{"choices":[{"label":"被说像妹妹，站在中间被大家照顾","scores":{"ling":1,"rui":0,"tian":5,"you":5,"yu":3,"yuan":2}},{"label":"负责搞怪和带节奏的那个","scores":{"ling":5,"rui":2,"tian":2,"you":2,"yu":3,"yuan":5}},{"label":"负责摆酷，眼神杀的那个","scores":{"ling":3,"rui":5,"tian":1,"you":1,"yu":0,"yuan":3}},{"label":"安静站在旁边，微微笑着","scores":{"ling":1,"rui":1,"tian":2,"you":2,"yu":4,"yuan":1}}],"prompt":"你和朋友合照时，通常是？"},{"choices":[{"label":"水光肌、嘟嘟唇，甜美系","scores":{"ling":1,"rui":0,"tian":5,"you":5,"yu":3,"yuan":2}},{"label":"元气橘调、腮红明显，显得气色好","scores":{"ling":3,"rui":1,"tian":4,"you":3,"yu":4,"yuan":5}},{"label":"上挑眼线、红唇，气场拉满","scores":{"ling":5,"rui":5,"tian":1,"you":1,"yu":1,"yuan":3}},{"label":"伪素颜、清透底妆，自然就好","scores":{"ling":2,"rui":1,"tian":2,"you":3,"yu":4,"yuan":1}}],"prompt":"你更喜欢哪种妆容或素颜状态？"},{"choices":[{"label":"圆圆的，有肉感，很幼态","scores":{"ling":1,"rui":0,"tian":4,"you":5,"yu":4,"yuan":2}},{"label":"线条自然，笑起来很开朗","scores":{"ling":2,"rui":1,"tian":3,"you":3,"yu":4,"yuan":4}},{"label":"清晰利落，有棱角","scores":{"ling":3,"rui":5,"tian":1,"you":0,"yu":1,"yuan":3}},{"label":"柔和流畅，没有攻击性","scores":{"ling":2,"rui":1,"tian":2,"you":3,"yu":4,"yuan":1}}],"prompt":"你的下巴和下颌线更接近？"},{"choices":[{"label":"软软糯糯，让人很有保护欲","scores":{"ling":1,"rui":0,"tian":5,"you":5,"yu":4,"yuan":2}},{"label":"感染力，和你在一起不自觉就开心","scores":{"ling":3,"rui":1,"tian":3,"you":2,"yu":5,"yuan":5}},{"label":"神秘感和一点点危险的气息","scores":{"ling":4,"rui":5,"tian":1,"you":1,"yu":0,"yuan":2}},{"label":"让人安心的温柔气场","scores":{"ling":1,"rui":1,"tian":2,"you":3,"yu":5,"yuan":1}}],"prompt":"你觉得自己哪里很吸引人？"},{"choices":[{"label":"那一定是兔兔或者仓鼠吧","scores":{"ling":1,"rui":0,"tian":5,"you":5,"yu":4,"yuan":2}},{"label":"那一定是小狗或者小松鼠吧","scores":{"ling":4,"rui":1,"tian":3,"you":3,"yu":4,"yuan":5}},{"label":"那一定是狐狸或者猫吧","scores":{"ling":5,"rui":5,"tian":2,"you":1,"yu":1,"yuan":3}},{"label":"那一定是小鹿或者考拉吧","scores":{"ling":3,"rui":1,"tian":2,"you":3,"yu":5,"yuan":1}}],"prompt":"听到别人说“你好像某种小动物”，你的反应是？"},{"choices":[{"label":"日系软萌，抱着玩偶笑","scores":{"ling":2,"rui":0,"tian":5,"you":5,"yu":4,"yuan":3}},{"label":"阳光街拍，跳跃搞怪","scores":{"ling":5,"rui":1,"tian":2,"you":2,"yu":4,"yuan":5}},{"label":"冷艳暗黑，烈焰红唇","scores":{"ling":4,"rui":5,"tian":1,"you":1,"yu":0,"yuan":2}},{"label":"森系胶片，安静治愈","scores":{"ling":3,"rui":1,"tian":2,"you":2,"yu":5,"yuan":1}}],"prompt":"如果要拍一组个人写真，你更想尝试哪种风格？"}],"results":[{"descriptor":"你的笑就是全场充电宝","id":"dog","profile":{"ling":63,"rui":19,"tian":64,"you":43,"yu":97,"yuan":93},"quote":"看到你的笑，心情自动加满油。","summary":"你自带小太阳滤镜：圆润柔和的脸部线条加上弯弯的笑眼，让你一出现就让人觉得亲切。初印象是元气、真诚、好相处，像一只摇着尾巴奔向朋友的大狗狗。","tips":[{"text":"笑容是你很能打的滤镜，放开了笑比任何修容都加分。","title":"你的魅力开关"},{"text":"橘调腮红加根根分明的睫毛，保留野生眉的毛流感更元气。","title":"妆容小建议"},{"text":"户外逆光、抓拍大笑的瞬间，比看镜头的正经照更有感染力。","title":"拍照小抄"}],"title":"犬系"},{"descriptor":"看起来高冷，熟了才给摸","id":"cat","profile":{"ling":69,"rui":65,"tian":14,"you":17,"yu":44,"yuan":28},"quote":"不是高冷，是还没轮到你。","summary":"你的五官带着一点疏离的精致：微微上挑的眼尾、流畅的下颌线，不笑时像一只慵懒的猫。其实你不是难接近，只是慢热，熟了以后傲娇里全是可爱。","tips":[{"text":"那点不刻意的疏离感，比用力讨好更让人想靠近。","title":"你的魅力开关"},{"text":"细长上挑眼线配缎面裸唇，底妆干净，留一点慵懒的松弛。","title":"妆容小建议"},{"text":"靠在窗边或沙发里，眼神不看镜头，留白比特写更出片。","title":"拍照小抄"}],"title":"猫系"},{"descriptor":"软软糯糯，让人想保护","id":"rabbit","profile":{"ling":24,"rui":13,"tian":85,"you":83,"yu":82,"yuan":43},"quote":"别看我软，我也有小脾气。","summary":"圆眼睛、软脸颊、浅浅的笑，你身上有种让人放心的软糯感。像一只抱着胡萝卜的小白兔，让人一看就想把语气放轻，生怕吓到你。","tips":[{"text":"无辜的眼神和软软的语气，是让人放下防备的天赋。","title":"你的魅力开关"},{"text":"奶杏色腮红扫在眼下，卧蚕轻轻提亮，嘟嘟唇更有果冻感。","title":"妆容小建议"},{"text":"找柔和的侧光，配浅色针织和毛绒道具，氛围立刻软下来。","title":"拍照小抄"}],"title":"兔系"},{"descriptor":"一眼惊艳的小狐狸","id":"fox","profile":{"ling":97,"rui":97,"tian":4,"you":3,"yu":3,"yuan":50},"quote":"猜不透，才更让人上头。","summary":"你的眉眼锋利又灵动，眼尾轻轻一挑很有故事感。像一只聪明的小狐狸，不用浓妆就自带焦点，甜和媚在你身上比例刚刚好。","tips":[{"text":"有神的眼尾线条，让你不笑的时候也像在讲故事。","title":"你的魅力开关"},{"text":"微挑眼线拉长眼尾，配低饱和红棕唇，锐度刚刚好。","title":"妆容小建议"},{"text":"侧脸 45 度加一点下三白，或者回眸抓拍，气场直接拉满。","title":"拍照小抄"}],"title":"狐狸系"},{"descriptor":"眼里有雾的森林小鹿","id":"deer","profile":{"ling":52,"rui":14,"tian":62,"you":61,"yu":100,"yuan":40},"quote":"安静的时候，眼里有星星。","summary":"你身上有种清透的森林感：清澈的眼神、柔和的轮廓，再加上一点灵动，像林间探头的小鹿。不争不抢，却总让人想多看两眼。","tips":[{"text":"清澈的眼神和干净的留白，让人觉得世界都安静了。","title":"你的魅力开关"},{"text":"透明感伪素颜，棕色系眼妆轻轻晕染，腮红打淡一点。","title":"妆容小建议"},{"text":"去有树影或花丛的地方，自然光下微微侧头看远方。","title":"拍照小抄"}],"title":"鹿系"},{"descriptor":"能量满格的小机灵鬼","id":"squirrel","profile":{"ling":83,"rui":56,"tian":34,"you":20,"yu":55,"yuan":78},"quote":"哪里热闹，哪里就有我。","summary":"你的表情丰富、眼睛亮亮的，笑起来自带节奏感。像一只上蹿下跳的小松鼠，元气和机灵劲儿往外冒，走到哪里都能把气氛带活。","tips":[{"text":"生动的表情和反应力，是合影里很抓人眼球的存在。","title":"你的魅力开关"},{"text":"高马尾配蜜桃色腮红，眉毛画得毛茸茸，元气又减龄。","title":"妆容小建议"},{"text":"边跑边笑让朋友连拍，挑一张表情很灵动的当封面。","title":"拍照小抄"}],"title":"松鼠系"},{"descriptor":"脸颊软软，囤满小确幸","id":"hamster","profile":{"ling":0,"rui":0,"tian":100,"you":100,"yu":81,"yuan":31},"quote":"我的快乐，一口一口吃出来。","summary":"饱满的苹果肌、圆圆的鼻头，加上不经意鼓起的脸颊，你像一只把腮帮子塞得满满的小仓鼠。软萌是天赋，让人一看就想捏捏脸。","tips":[{"text":"毫无攻击性的软萌感，让人不自觉地想把声音放轻。","title":"你的魅力开关"},{"text":"奶油肌配圆润的嘟嘟唇，腮红打在苹果肌中央很减龄。","title":"妆容小建议"},{"text":"俯拍 30 度，配一杯奶茶或小点心，脸颊鼓鼓的超可爱。","title":"拍照小抄"}],"title":"仓鼠系"},{"descriptor":"圆滚滚的佛系国宝","id":"panda","profile":{"ling":15,"rui":13,"tian":66,"you":70,"yu":91,"yuan":16},"quote":"别急，先让我缓缓。","summary":"你的轮廓圆润柔和，眼神温吞吞的，自带一种不慌不忙的松弛感。像一只抱着竹子慢悠悠啃的熊猫，憨憨的，却让人特别安心。","tips":[{"text":"那种天塌下来也要先吃饱的松弛感，真的很治愈。","title":"你的魅力开关"},{"text":"低饱和奶茶色系，圆润腮红加雾面唇，配饰选圆头的更讨喜。","title":"妆容小建议"},{"text":"暖光下抱个抱枕或竹编小物，微微眯眼笑，憨感就出来了。","title":"拍照小抄"}],"title":"熊猫系"},{"descriptor":"冷白清灵的贵气小雪貂","id":"ferret","profile":{"ling":73,"rui":59,"tian":36,"you":30,"yu":42,"yuan":47},"quote":"清冷是保护色，灵动才是底色。","summary":"肤色清透、线条精致，你的气质里有一点冷、一点贵，又藏着掩不住的灵动。像一只雪地里探出头的小雪貂，清冷和俏皮在你身上来回切换。","tips":[{"text":"冷感和俏皮的反差，让人忍不住想多看两眼。","title":"你的魅力开关"},{"text":"冷调清透底妆配银色小配饰，眼线利落，唇色选冷玫瑰。","title":"妆容小建议"},{"text":"试试黑白灰极简背景，加一点偏硬的侧光，清冷贵气感就有了。","title":"拍照小抄"}],"title":"雪貂系"},{"descriptor":"困困的慢热治愈系","id":"koala","profile":{"ling":30,"rui":26,"tian":32,"you":40,"yu":100,"yuan":0},"quote":"世界先放一放，我先发个呆。","summary":"你常被说看起来没睡醒，圆钝的轮廓、慢半拍的反应，却有一种佛系的治愈力。像一只挂在树上的考拉，慢热、慵懒、很好相处。","tips":[{"text":"慢半拍的松弛感，在这个着急的世界里反而很稀有。","title":"你的魅力开关"},{"text":"雾面底妆配裸杏色唇，眉毛画得松散一点，主打一个不费力。","title":"妆容小建议"},{"text":"靠在椅背或窗边，半眯着眼打哈欠的抓拍，慵懒感刚刚好。","title":"拍照小抄"}],"title":"考拉系"}],"revision":"6f7e4070040df980","secondCover":"example","subtitle":"26 道初印象题，看看你的气质更像哪种动物系","theme":"cream-editorial","title":"动物系长相气质测试"}</script>
+  <script>// The buyer page and the seller's cover sheets run the same scoring and chart code.
+function createReport(config) {
+  "use strict";
+  const svgNamespace = "http://www.w3.org/2000/svg";
+  const usesRadar = config.mode === "quiz" &&
+    (config.chart ? config.chart === "radar" : config.theme === "dark-radar");
+
+  function calculateScores(answers) {
+    return Object.fromEntries(config.dimensions.map(({ id }) => {
+      let lower = 0;
+      let upper = 0;
+      let actual = 0;
+      for (const [index, question] of config.questions.entries()) {
+        const values = question.choices.map(choice => choice.scores[id] ?? 0);
+        lower += Math.min(...values);
+        upper += Math.max(...values);
+        actual += values[answers[index]];
+      }
+      return [id, Math.round(100 * (actual - lower) / (upper - lower))];
+    }));
+  }
+
+  function rankedResults(scores) {
+    return config.results
+      .map((result, index) => ({
+        result, index,
+        distance: config.dimensions.reduce((sum, { id }) => sum + (scores[id] - result.profile[id]) ** 2, 0),
+      }))
+      .sort((a, b) => a.distance - b.distance || a.index - b.index)
+      .map(item => item.result);
+  }
+
+  function exampleChoices() {
+    return config.questions.map(({ choices }, i) =>
+      config.exampleAnswers ? config.exampleAnswers.charCodeAt(i) - 65 : i % choices.length);
+  }
+
+  function evaluate(answers = exampleChoices()) {
+    const scores = calculateScores(answers);
+    const [result, nextResult] = rankedResults(scores);
+    return { scores, result, nextResult };
+  }
+
+  function svg(tag, attributes = {}) {
+    const element = document.createElementNS(svgNamespace, tag);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    return element;
+  }
+
+  function radar(scores) {
+    const chart = svg("svg", { viewBox: "0 0 380 250", class: "radar" });
+    chart.setAttribute("role", "img");
+    chart.setAttribute("aria-label", "各维度分布雷达图，下方提供文字分数");
+
+    const angle = i => -Math.PI / 2 + i * 2 * Math.PI / config.dimensions.length;
+    const point = (i, radius) => [
+      190 + Math.cos(angle(i)) * radius,
+      125 + Math.sin(angle(i)) * radius,
+    ];
+    const polygon = radii => radii.map((radius, i) => point(i, radius).join(",")).join(" ");
+    for (const level of [30, 57, 84]) {
+      chart.append(svg("polygon", {
+        points: polygon(config.dimensions.map(() => level)),
+        fill: "none", stroke: "currentColor", "stroke-opacity": ".28",
+      }));
+    }
+    config.dimensions.forEach((dimension, index) => {
+      const [x, y] = point(index, 84);
+      chart.append(svg("line", {
+        x1: 190, y1: 125, x2: x, y2: y, stroke: "currentColor", "stroke-opacity": ".29",
+      }));
+      const [lx, ly] = point(index, 104);
+      const label = svg("text", {
+        x: lx, y: ly, "text-anchor": "middle", "dominant-baseline": "middle",
+        fill: "currentColor", "font-size": "12",
+      });
+      label.textContent = dimension.label;
+      chart.append(label);
+    });
+    chart.append(svg("polygon", {
+      points: polygon(config.dimensions.map(dimension => scores[dimension.id] * .84)),
+      fill: "currentColor", "fill-opacity": ".26", stroke: "currentColor", "stroke-width": "2",
+    }));
+    return chart;
+  }
+
+  return { evaluate, radar, usesRadar };
+}
+
+(() => {
+  "use strict";
+
+  const config = JSON.parse(document.getElementById("studio-data").textContent);
+  const app = document.getElementById("app");
+  const coverArtwork = document.getElementById("cover-artwork");
+  const photoMode = config.mode === "photo";
+  const questionCount = config.questions.length;
+  const storageKey = "xhs-test-studio:" + config.id + ":" + config.revision;
+  const report = createReport(config);
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(storageKey)) || {};
+  } catch {
+    // Local-file and private browser storage may be unavailable.
+  }
+  const answers = config.questions.map((question, index) => {
+    const value = Array.isArray(saved.answers) ? saved.answers[index] : null;
+    return Number.isInteger(value) && value >= 0 && value < question.choices.length ? value : null;
+  });
+  let streak = answers.indexOf(null);
+  if (streak < 0) streak = questionCount;
+  let position = streak;
+  let unlocked = saved.unlocked === true;
+  let photo = null;
+  let posterURL = null;
+
+  function remember() {
+    const canKeepAnswers = !photoMode || answers.every(answer => answer !== null);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        unlocked,
+        answers: canKeepAnswers ? answers : [],
+      }));
+    } catch {
+      // The current session still works when storage is disabled.
+    }
+  }
+
+  function node(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function button(label, className, action) {
+    const control = node("button", className, label);
+    control.type = "button";
+    control.addEventListener("click", action);
+    return control;
+  }
+
+  function mount(view, screen, focus = true) {
+    if (posterURL) URL.revokeObjectURL(posterURL);
+    posterURL = null;
+    app.dataset.view = view;
+    app.replaceChildren(screen);
+    if (!focus) return;
+    window.scrollTo(0, 0);
+    const heading = screen.querySelector("h1");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  }
+
+  function palette(colors, name) {
+    const swatches = node("div", "palette");
+    swatches.setAttribute("role", "img");
+    swatches.setAttribute("aria-label", name + " " + colors.join("、"));
+    for (const color of colors) {
+      const block = node("span");
+      block.style.setProperty("--swatch", color);
+      swatches.append(block);
+    }
+    return swatches;
+  }
+
+  function startScreen(showFocus = true) {
+    const view = node("section", "screen opening");
+    const hero = node("div", "hero");
+    if (coverArtwork || photoMode) {
+      const art = node("div", "hero-art");
+      if (coverArtwork) {
+        coverArtwork.hidden = false;
+        art.append(coverArtwork);
+      } else {
+        art.append(palette(config.results[0].palette, "色卡示例"));
+      }
+      hero.append(art);
+    }
+    const heading = node("div", "hero-heading");
+    heading.append(
+      node("h1", "hero-title", config.title),
+      node("p", "lead", config.subtitle),
+      node("p", "meta", questionCount + (photoMode ? " 组色布对比" : " 道题") + " · " + config.results.length + " 种结果"),
+    );
+    hero.append(heading);
+    view.append(hero);
+
+    const form = node("form", "access");
+    form.noValidate = true;
+    const field = node("div", "field");
+    const label = node("label", "", "输入通用授权码");
+    label.htmlFor = "access-code";
+    const input = node("input");
+    input.id = "access-code";
+    input.type = "text";
+    input.name = "access-code";
+    input.autocomplete = "off";
+    input.autocapitalize = "characters";
+    input.spellcheck = false;
+    input.maxLength = 40;
+    input.placeholder = "在订单发货信息中查看";
+    const error = node("p", "error");
+    error.id = "access-error";
+    error.setAttribute("role", "status");
+    input.setAttribute("aria-describedby", error.id);
+    field.append(label, input, error);
+    const submit = node("button", "primary", "解锁测试");
+    submit.type = "submit";
+    form.append(field, submit);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (input.value.trim().toUpperCase() !== config.accessCode) {
+        input.setAttribute("aria-invalid", "true");
+        error.textContent = "口令不匹配，请核对订单中的通用码。";
+        input.focus();
+        return;
+      }
+      unlocked = true;
+      remember();
+      continueTest();
+    });
+    hero.append(form);
+    mount("locked", view, showFocus);
+  }
+
+  function continueTest(showFocus = true) {
+    if (!unlocked) return startScreen(showFocus);
+    if (position >= questionCount) return resultScreen(false, showFocus);
+    if (photoMode && !photo) return photoScreen(showFocus);
+    return questionScreen(showFocus);
+  }
+
+  async function loadPortrait(file) {
+    if (!file) throw new Error("请先选择一张照片。");
+    if (!/\.(jpe?g|png|webp)$/i.test(file.name) && !/^image\/(jpeg|png|webp)$/.test(file.type)) {
+      throw new Error("请选择 JPEG、PNG 或 WebP 照片。");
+    }
+    if (file.size > 16 * 1024 * 1024) throw new Error("照片超过 16 MB，请换一张较小的照片。");
+    const url = URL.createObjectURL(file);
+    try {
+      const source = new Image();
+      await new Promise((resolve, reject) => {
+        source.onload = resolve;
+        source.onerror = () => reject(new Error("浏览器无法读取这张照片，请换一张。"));
+        source.src = url;
+      });
+      const canvas = node("canvas");
+      const ratio = Math.min(1, 900 / Math.max(source.naturalWidth, source.naturalHeight));
+      canvas.width = Math.max(1, Math.round(source.naturalWidth * ratio));
+      canvas.height = Math.max(1, Math.round(source.naturalHeight * ratio));
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("当前浏览器无法处理照片，请用系统浏览器打开。");
+      context.fillStyle = "#e6dfd8";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(source, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", .88);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  function photoScreen(showFocus) {
+    const view = node("section", "screen");
+    const card = node("div", "card");
+    const input = node("input", "photo-input");
+    input.type = "file";
+    input.id = "portrait";
+    input.accept = "image/jpeg,image/png,image/webp";
+    const label = node("label", "", "从相册选择照片");
+    label.htmlFor = input.id;
+    const message = node("p", "error");
+    message.setAttribute("aria-live", "polite");
+    const thumbnail = node("img", "portrait-preview");
+    thumbnail.alt = "选择的自拍预览";
+    thumbnail.hidden = true;
+    const next = button("开始色布对比", "primary", () => questionScreen());
+    next.disabled = true;
+    let selection = 0;
+    input.addEventListener("change", async () => {
+      const current = ++selection;
+      next.disabled = true;
+      thumbnail.hidden = true;
+      thumbnail.removeAttribute("src");
+      message.textContent = "";
+      photo = null;
+      if (!input.files.length) return;
+      try {
+        const portrait = await loadPortrait(input.files[0]);
+        if (current !== selection) return;
+        photo = portrait;
+        thumbnail.src = photo;
+        thumbnail.hidden = false;
+        next.disabled = false;
+      } catch (error) {
+        if (current === selection) message.textContent = error.message;
+      }
+    });
+    card.append(label, input, message, thumbnail, next);
+    view.append(
+      node("h1", "question", "选一张自然光下的正脸照"),
+      node("p", "lead", "关闭滤镜和美颜。照片只用于当前页面的色布对比。"),
+      card,
+    );
+    if (config.preview) view.append(button("预览演示结果", "secondary", () => resultScreen(true)));
+    mount("photo", view, showFocus);
+  }
+
+  function questionScreen(showFocus = true) {
+    const question = config.questions[position];
+    const view = node("section", "screen");
+    const row = node("div", "progress-row");
+    const back = button("← 上一题", "secondary", () => {
+      position -= 1;
+      questionScreen();
+    });
+    back.disabled = position === 0;
+    const number = node("span", "counter", "第 " + (position + 1) + " / " + questionCount + (photoMode ? " 组" : " 题"));
+    row.append(back, number);
+    const progress = node("progress");
+    progress.max = questionCount;
+    progress.value = position + 1;
+    progress.setAttribute("aria-label", "当前测试进度");
+    const options = node("div", photoMode ? "choices photo-layout" : "choices");
+    question.choices.forEach((choice, index) => {
+      const option = button("", photoMode ? "choice photo-choice" : "choice", () => {
+        answers[position] = index;
+        position += 1;
+        remember();
+        continueTest();
+      });
+      option.setAttribute("aria-pressed", String(answers[position] === index));
+      if (photoMode) {
+        const drape = node("div", "drape");
+        drape.style.setProperty("--swatch", choice.color);
+        const image = node("img");
+        image.src = photo;
+        image.alt = "";
+        drape.append(image);
+        option.append(drape, node("span", "", choice.label));
+      } else {
+        const letter = node("span", "option-index", String.fromCharCode(65 + index));
+        letter.setAttribute("aria-hidden", "true");
+        option.append(letter, node("span", "", choice.label));
+      }
+      options.append(option);
+    });
+    const heading = node("div", "question-heading");
+    heading.append(node("h1", "question", question.prompt));
+    view.append(row, progress, heading, options);
+    if (config.preview) view.append(button("预览演示结果", "secondary demo-action", () => resultScreen(true)));
+    mount("question", view, showFocus);
+  }
+
+  function scoreBars(scores) {
+    const list = node("div", "axis-list");
+    for (const { id, label, low, high } of config.dimensions) {
+      const axis = node("div", "axis");
+      const title = node("div", "axis-row");
+      title.append(node("strong", "", label), node("span", "", scores[id] + " / 100"));
+      const track = node("div", "axis-track");
+      track.setAttribute("aria-hidden", "true");
+      track.style.setProperty("--score", scores[id] + "%");
+      const ends = node("div", "axis-row");
+      ends.append(node("span", "", low), node("span", "", high));
+      axis.append(title, track, ends);
+      list.append(axis);
+    }
+    return list;
+  }
+
+  function resultScreen(preview, showFocus = true) {
+    const { scores, result, nextResult } = report.evaluate(preview ? undefined : answers);
+    const view = node("section", "screen");
+    const intro = node("div", "report-intro");
+    intro.append(
+      node("p", "kicker", preview ? "演示报告 · 示例答案" : photoMode ? "你的主季型" : "你的匹配结果"),
+      node("h1", "report-title", result.title),
+      node("p", "kicker", result.descriptor),
+      node("p", "quote", "「" + result.quote + "」"),
+      node("p", "lead", result.summary),
+    );
+    view.append(intro);
+    if (photoMode) {
+      const colors = node("section", "card");
+      colors.append(
+        node("h2", "section-title", "推荐色"), palette(result.palette, "推荐色"),
+        node("h2", "section-title", "慎用色"), palette(result.avoid, "慎用色"),
+        node("p", "lead", "第二适合型 · " + nextResult.title),
+      );
+      view.append(colors);
+    }
+    const chart = node("section", "card report-chart");
+    chart.append(node("h2", "", photoMode ? "三轴对比结果" : "维度分布"));
+    if (report.usesRadar) chart.append(report.radar(scores));
+    chart.append(scoreBars(scores));
+    view.append(chart);
+
+    const advice = node("section", "card");
+    advice.append(node("h2", "section-title", "可以试试"));
+    for (const tip of result.tips) {
+      const item = node("div", "tip");
+      item.append(node("h3", "", tip.title), node("p", "", tip.text));
+      advice.append(item);
+    }
+    view.append(advice);
+
+    const actions = node("div", "controls");
+    const poster = node("section", "card");
+    poster.hidden = true;
+    const posterButton = button("生成可保存的海报", "primary", () => makePoster(result, scores, posterButton, poster, preview));
+    posterButton.id = "make-poster";
+    const reset = preview
+      ? button("返回答题", "secondary", () => continueTest())
+      : button("重新测试", "secondary", () => {
+        answers.fill(null);
+        position = 0;
+        photo = null;
+        remember();
+        continueTest();
+      });
+    actions.append(posterButton, poster, reset);
+    view.append(actions);
+    mount("result", view, showFocus);
+  }
+
+  function wrapText(context, value, maxWidth) {
+    const lines = [];
+    let current = "";
+    const tokens = value.match(/[A-Za-z0-9]+|./gu) || [];
+    for (const token of tokens) {
+      const parts = context.measureText(token).width > maxWidth ? Array.from(token) : [token];
+      for (const part of parts) {
+        if (current && context.measureText(current + part).width > maxWidth) {
+          lines.push(current.trim());
+          current = part.trimStart();
+        } else {
+          current += part;
+        }
+      }
+    }
+    if (current) lines.push(current.trim());
+    return lines;
+  }
+
+  function drawPoster(result, scores, preview) {
+    const canvas = node("canvas");
+    canvas.width = 1080;
+    canvas.height = 1440;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("当前浏览器无法绘制海报，请在系统浏览器中重试。");
+    const styles = getComputedStyle(document.documentElement);
+    const color = name => styles.getPropertyValue("--" + name).trim();
+    const serif = color("display");
+    const sans = color("body");
+    const paper = color("paper");
+    const tint = color("paper-detail");
+    const ink = color("paper-ink");
+    const accent = color("paper-accent");
+    const stroke = color("paper-line");
+    const left = 98;
+    const right = 982;
+    const width = right - left;
+    const dimensions = config.dimensions;
+
+    const background = ctx.createLinearGradient(0, 0, 1080, 1440);
+    background.addColorStop(0, paper);
+    background.addColorStop(.75, paper);
+    background.addColorStop(1, tint);
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, 1080, 1440);
+    ctx.fillStyle = accent;
+    ctx.fillRect(0, 0, 17, 1440);
+    ctx.textBaseline = "top";
+    ctx.lineWidth = 2;
+
+    const rule = y => {
+      ctx.strokeStyle = stroke;
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+    };
+    const print = (value, y, size, paint, family = sans, weight = 500, spacing = 1.3) => {
+      ctx.font = String(weight) + " " + size + "px " + family;
+      ctx.fillStyle = paint;
+      const lines = wrapText(ctx, value, width);
+      lines.forEach((line, index) => ctx.fillText(line, left, y + index * size * spacing));
+      return y + lines.length * size * spacing;
+    };
+
+    let y = print(config.title, 88, 32, accent, sans, 650);
+    rule(y + 14);
+    y = print(preview ? "示例结果" : photoMode ? "你的主季型" : "你的结果档案", y + 42, 28, accent);
+    y = print(result.title, y + 12, 90, ink, serif, 700, 1.15);
+    y = print(result.descriptor, y + 14, 33, accent);
+    y = print("「" + result.quote + "」", y + 38, 42, ink, serif, 700);
+    y += 36;
+
+    if (photoMode) {
+      y = print("推荐色卡", y, 29, accent);
+      const gap = 12;
+      const swatchWidth = (width - (result.palette.length - 1) * gap) / result.palette.length;
+      result.palette.forEach((swatch, index) => {
+        ctx.fillStyle = swatch;
+        ctx.fillRect(left + index * (swatchWidth + gap), y + 8, swatchWidth, 104);
+      });
+      y += 145;
+    }
+
+    if (report.usesRadar) {
+      const panelTop = y;
+      const centerX = left + 244;
+      const centerY = panelTop + 235;
+      const radius = 154;
+      const angle = i => -Math.PI / 2 + i * 2 * Math.PI / dimensions.length;
+      const mark = (i, scale) => [centerX + radius * Math.cos(angle(i)) * scale, centerY + radius * Math.sin(angle(i)) * scale];
+      const polygon = scales => {
+        ctx.beginPath();
+        scales.forEach((scale, i) => {
+          const point = mark(i, scale);
+          if (i === 0) ctx.moveTo(...point);
+          else ctx.lineTo(...point);
+        });
+        ctx.closePath();
+      };
+      ctx.fillStyle = tint;
+      ctx.fillRect(left, panelTop, width, 440);
+      ctx.strokeStyle = stroke;
+      for (const level of [.34, .67, 1]) {
+        polygon(dimensions.map(() => level));
+        ctx.stroke();
+      }
+      for (const [index] of dimensions.entries()) {
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.lineTo(...mark(index, 1));
+        ctx.stroke();
+      }
+      polygon(dimensions.map(({ id }) => scores[id] / 100));
+      ctx.save();
+      ctx.globalAlpha = .23;
+      ctx.fillStyle = accent;
+      ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.font = "700 26px " + sans;
+      ctx.fillStyle = accent;
+      ctx.fillText("维度分布", left + 505, panelTop + 34);
+      for (const [i, {id, label}] of dimensions.entries()) {
+        const row = panelTop + 86 + i * 45;
+        ctx.font = "600 25px " + sans;
+        ctx.fillStyle = ink;
+        ctx.fillText(label, left + 505, row);
+        const number = String(scores[id]);
+        ctx.fillText(number, right - 36 - ctx.measureText(number).width, row);
+      }
+    } else {
+      rule(y);
+      y = print(photoMode ? "三轴对比" : "维度分布", y + 18, 29, accent);
+      for (const { id, label } of dimensions) {
+        ctx.font = "600 27px " + sans;
+        ctx.fillStyle = ink;
+        ctx.fillText(label, left, y);
+        const number = scores[id] + " / 100";
+        ctx.fillText(number, right - ctx.measureText(number).width, y);
+        ctx.fillStyle = tint;
+        ctx.fillRect(left, y + 37, width, 6);
+        ctx.fillStyle = accent;
+        ctx.fillRect(left, y + 37, width * scores[id] / 100, 6);
+        y += 62;
+      }
+    }
+
+    rule(1283);
+    print("仅供趣味娱乐与自我探索参考。", 1310, 26, ink);
+    return canvas;
+  }
+
+  async function makePoster(result, scores, control, target, preview) {
+    control.disabled = true;
+    try {
+      const canvas = drawPoster(result, scores, preview);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      if (!target.isConnected) return;
+      if (posterURL) URL.revokeObjectURL(posterURL);
+      posterURL = blob ? URL.createObjectURL(blob) : null;
+      const href = posterURL || canvas.toDataURL("image/png");
+      const previewImage = node("img", "poster-img");
+      previewImage.src = href;
+      previewImage.alt = result.title + " 的结果海报";
+      const download = node("a", "primary", "下载 PNG");
+      download.href = href;
+      download.download = config.id + "-result.png";
+      target.replaceChildren(
+        node("p", "lead", "可长按图片保存，也可点击下载 PNG。"),
+        previewImage,
+        download,
+      );
+      target.hidden = false;
+      previewImage.addEventListener("load", () => {
+        if (target.isConnected) target.scrollIntoView({ block: "nearest" });
+      }, { once: true });
+    } catch (error) {
+      target.replaceChildren(node("p", "error", error.message || "海报生成失败，请重试。"));
+      target.hidden = false;
+    } finally {
+      control.disabled = false;
+    }
+  }
+
+  continueTest(false);
+})();
+</script>
+</body>
+</html>
